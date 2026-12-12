@@ -576,6 +576,129 @@
       color: #ffffff;
     }
 
+    /* Brand & Ratio Logos */
+    .ratio-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-warm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #ffffff;
+      overflow: hidden;
+      text-align: center;
+      line-height: 1.1;
+      padding: 2px;
+    }
+
+    .ratio-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .ratio-logo.lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .ratio-logo.sm {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.58rem;
+      padding: 1px;
+    }
+
+    .recipe-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .calc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-tag-pill {
+      background-color: #ece4d8;
+      color: #4b2e20;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .logo-editor-box {
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .logo-editor-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-editor-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .badge-customizer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .badge-customizer.open {
+      display: flex;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .color-swatch.active {
+      border-color: #2c1810;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px #fff inset;
+    }
+
     /* Empty States */
     .empty-state {
       text-align: center;
@@ -1333,9 +1456,40 @@
         <div class="modal-body">
           <div class="form-error" id="recipeFormError"></div>
 
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recipeNameInput">اسم الموزونة / طريقة التحضير</label>
+              <input type="text" id="recipeNameInput" class="form-control" placeholder="مثال: موزونة خفيفة، موزونة ثقيلة..." required />
+            </div>
+            <div class="form-group">
+              <label for="recipeBrandInput">الشركة / الدرجة (اختياري)</label>
+              <input type="text" id="recipeBrandInput" class="form-control" placeholder="مثال: Oba - خشن، أو Faboa" />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="recipeNameInput">اسم الموزونة / طريقة التحضير</label>
-            <input type="text" id="recipeNameInput" class="form-control" placeholder="مثال: موزونة خفيفة، موزونة ثقيلة..." required />
+            <label>شعار الموزونة أو الشركة (اختياري)</label>
+            <div class="logo-editor-box">
+              <div class="logo-editor-top">
+                <div class="ratio-logo lg" id="logoPreviewBox">🍵</div>
+                <div class="logo-editor-actions">
+                  <input type="file" id="logoFileInput" accept="image/*" hidden />
+                  <button type="button" class="btn btn-outline btn-sm" id="uploadLogoBtn">📷 رفع صورة شعار</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="toggleBadgeLogoBtn">🏷️ شارة نصية ملونة</button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" id="clearLogoBtn" style="display:none;">إزالة</button>
+                </div>
+              </div>
+              <div class="badge-customizer" id="badgeCustomizer">
+                <div class="form-group">
+                  <label for="badgeTextInput">نص الشارة المختصر (مثل: OBA أو FABOA)</label>
+                  <input type="text" id="badgeTextInput" class="form-control" maxlength="10" placeholder="OBA" />
+                </div>
+                <div class="form-group">
+                  <label>لون الشارة</label>
+                  <div class="color-swatches" id="badgeColorSwatches"></div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="form-grid">
@@ -1505,8 +1659,11 @@
         confirmCallback: null,
         manualOverrides: {},
         clearedOverridesBackup: null,
-        showRecalcNotice: false
+        showRecalcNotice: false,
+        draftLogo: { type: 'none', image: '', text: '', color: '#8b2635' }
       };
+
+      var BADGE_COLORS = ['#8b2635', '#b87c44', '#2f6f4e', '#6f4e37', '#2c3e50', '#7c3f58'];
 
       function loadState() {
         try {
@@ -1619,6 +1776,83 @@
           .replace(/'/g, '&#39;');
       }
 
+      function renderLogoHtml(recipe, sizeClass) {
+        var cls = 'ratio-logo' + (sizeClass ? ' ' + sizeClass : '');
+        if (recipe && recipe.logoType === 'image' && recipe.logoImage) {
+          return '<span class="' + cls + '"><img src="' + recipe.logoImage + '" alt="" /></span>';
+        }
+        if (recipe && recipe.logoType === 'badge' && recipe.logoBadgeText) {
+          var bg = recipe.logoBadgeColor || '#6f4e37';
+          return '<span class="' + cls + '" style="background-color:' + escapeHtml(bg) + ';border-color:' + escapeHtml(bg) + ';">' + escapeHtml(recipe.logoBadgeText) + '</span>';
+        }
+        return '';
+      }
+
+      function compressLogoFile(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxDim = 128;
+            var w = img.width;
+            var h = img.height;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            callback(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updateLogoPreview() {
+        var box = document.getElementById('logoPreviewBox');
+        var clearBtn = document.getElementById('clearLogoBtn');
+        var customizer = document.getElementById('badgeCustomizer');
+        if (!box) return;
+
+        if (state.draftLogo.type === 'image' && state.draftLogo.image) {
+          box.style.backgroundColor = '';
+          box.style.borderColor = '';
+          box.innerHTML = '<img src="' + state.draftLogo.image + '" alt="" />';
+          clearBtn.style.display = 'inline-flex';
+          customizer.classList.remove('open');
+        } else if (state.draftLogo.type === 'badge') {
+          var txt = state.draftLogo.text.trim() || 'شاي';
+          var col = state.draftLogo.color || '#8b2635';
+          box.style.backgroundColor = col;
+          box.style.borderColor = col;
+          box.textContent = txt;
+          clearBtn.style.display = 'inline-flex';
+          customizer.classList.add('open');
+        } else {
+          box.style.backgroundColor = '';
+          box.style.borderColor = '';
+          box.textContent = '🍵';
+          clearBtn.style.display = 'none';
+          customizer.classList.remove('open');
+        }
+
+        var swatchesEl = document.getElementById('badgeColorSwatches');
+        if (swatchesEl) {
+          swatchesEl.innerHTML = BADGE_COLORS.map(function (c) {
+            var active = c === state.draftLogo.color ? ' active' : '';
+            return '<button type="button" class="color-swatch' + active + '" data-swatch="' + c + '" style="background-color:' + c + ';" aria-label="اختيار لون"></button>';
+          }).join('');
+        }
+      }
+
       var toastTimer = null;
       function showToast(msg) {
         var el = document.getElementById('toast');
@@ -1708,15 +1942,21 @@
           var isSelected = recipe.id === state.selectedRecipeId;
           var favClass = recipe.isFavorite ? ' is-fav' : '';
           var samplePill = recipe.isSample ? '<span class="meta-pill sample">تجريبية</span>' : '';
+          var brandPill = recipe.brandLabel ? '<span class="brand-tag-pill">' + escapeHtml(recipe.brandLabel) + '</span>' : '';
+          var logoHtml = renderLogoHtml(recipe, '');
           return (
             '<article class="recipe-card' + (isSelected ? ' selected' : '') + '" data-recipe-id="' + escapeHtml(recipe.id) + '">' +
               '<div class="recipe-card-top">' +
-                '<div class="recipe-name">' + escapeHtml(recipe.name) + '</div>' +
+                '<div class="recipe-card-title-wrap">' +
+                  logoHtml +
+                  '<div class="recipe-name">' + escapeHtml(recipe.name) + '</div>' +
+                '</div>' +
                 '<button type="button" class="star-btn' + favClass + '" data-action="favorite" data-id="' + escapeHtml(recipe.id) + '" title="' + (recipe.isFavorite ? 'إزالة من المفضلة' : 'تحديد كمفضلة') + '" aria-label="تحديد كمفضلة">' +
                   (recipe.isFavorite ? '★' : '☆') +
                 '</button>' +
               '</div>' +
               '<div class="recipe-meta">' +
+                brandPill +
                 '<span class="meta-pill">الأساس: ' + formatAmount(recipe.baseWater) + ' مل</span>' +
                 '<span class="meta-pill">' + recipe.ingredients.length + ' مكونات</span>' +
                 samplePill +
@@ -1882,7 +2122,8 @@
                 catRecipes.map(function (r) {
                   var active = r.id === recipe.id ? ' active' : '';
                   var star = r.isFavorite ? '★ ' : '';
-                  return '<button type="button" class="ratio-pill-btn' + active + '" data-switch-recipe="' + escapeHtml(r.id) + '">' + star + escapeHtml(r.name) + '</button>';
+                  var miniLogo = renderLogoHtml(r, 'sm');
+                  return '<button type="button" class="ratio-pill-btn' + active + '" data-switch-recipe="' + escapeHtml(r.id) + '">' + miniLogo + star + escapeHtml(r.name) + '</button>';
                 }).join('') +
               '</div>' +
             '</div>';
@@ -1896,12 +2137,16 @@
         body.innerHTML =
           switcherHtml +
           '<div class="calc-header-info">' +
-            '<div class="calc-title-group">' +
-              '<h2>' + escapeHtml(recipe.name) + '</h2>' +
-              '<div class="calc-badges">' +
-                '<span class="badge">' + (catObj ? catObj.icon + ' ' + escapeHtml(catObj.name) : '') + '</span>' +
-                '<span class="badge badge-accent">الماء الأساسي: ' + formatAmount(recipe.baseWater) + ' مل</span>' +
-                (recipe.isFavorite ? '<span class="badge" style="background:#fff8e6;color:#8a5c00;">★ مفضلة</span>' : '') +
+            '<div class="calc-title-row">' +
+              renderLogoHtml(recipe, 'lg') +
+              '<div class="calc-title-group">' +
+                '<h2>' + escapeHtml(recipe.name) + '</h2>' +
+                '<div class="calc-badges">' +
+                  (recipe.brandLabel ? '<span class="brand-tag-pill">' + escapeHtml(recipe.brandLabel) + '</span>' : '') +
+                  '<span class="badge">' + (catObj ? catObj.icon + ' ' + escapeHtml(catObj.name) : '') + '</span>' +
+                  '<span class="badge badge-accent">الماء الأساسي: ' + formatAmount(recipe.baseWater) + ' مل</span>' +
+                  (recipe.isFavorite ? '<span class="badge" style="background:#fff8e6;color:#8a5c00;">★ مفضلة</span>' : '') +
+                '</div>' +
               '</div>' +
             '</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -1983,6 +2228,14 @@
           state.editingRecipeId = recipeToEdit.id;
           title.textContent = 'تعديل الموزونة';
           document.getElementById('recipeNameInput').value = recipeToEdit.name;
+          document.getElementById('recipeBrandInput').value = recipeToEdit.brandLabel || '';
+          state.draftLogo = {
+            type: recipeToEdit.logoType || 'none',
+            image: recipeToEdit.logoImage || '',
+            text: recipeToEdit.logoBadgeText || '',
+            color: recipeToEdit.logoBadgeColor || '#8b2635'
+          };
+          document.getElementById('badgeTextInput').value = state.draftLogo.text;
           populateCategorySelect(recipeToEdit.categoryId);
           document.getElementById('recipeBaseWaterInput').value = recipeToEdit.baseWater;
           recipeToEdit.ingredients.forEach(function (ing) {
@@ -1992,6 +2245,14 @@
           state.editingRecipeId = null;
           title.textContent = 'حفظ كموزونة جديدة';
           document.getElementById('recipeNameInput').value = prefillNewFromResults.name;
+          document.getElementById('recipeBrandInput').value = prefillNewFromResults.brandLabel || '';
+          state.draftLogo = {
+            type: prefillNewFromResults.logoType || 'none',
+            image: prefillNewFromResults.logoImage || '',
+            text: prefillNewFromResults.logoBadgeText || '',
+            color: prefillNewFromResults.logoBadgeColor || '#8b2635'
+          };
+          document.getElementById('badgeTextInput').value = state.draftLogo.text;
           populateCategorySelect(prefillNewFromResults.categoryId);
           document.getElementById('recipeBaseWaterInput').value = prefillNewFromResults.baseWater;
           prefillNewFromResults.ingredients.forEach(function (ing) {
@@ -2001,12 +2262,17 @@
           state.editingRecipeId = null;
           title.textContent = 'إضافة موزونة جديدة';
           document.getElementById('recipeNameInput').value = '';
+          document.getElementById('recipeBrandInput').value = '';
+          state.draftLogo = { type: 'none', image: '', text: '', color: '#8b2635' };
+          document.getElementById('badgeTextInput').value = '';
           populateCategorySelect(state.activeCategoryId);
           document.getElementById('recipeBaseWaterInput').value = '1000';
           addIngredientRow('', '', 'جرام');
           addIngredientRow('', '', 'جرام');
         }
 
+        document.getElementById('logoFileInput').value = '';
+        updateLogoPreview();
         modal.classList.add('open');
         setTimeout(function () {
           document.getElementById('recipeNameInput').focus();
@@ -2035,6 +2301,11 @@
         });
         openRecipeModal(null, {
           name: recipe.name.replace(/\s*\(تجريبي\)\s*/g, '') + ' (موزونة جديدة)',
+          brandLabel: recipe.brandLabel || '',
+          logoType: recipe.logoType || 'none',
+          logoImage: recipe.logoImage || '',
+          logoBadgeText: recipe.logoBadgeText || '',
+          logoBadgeColor: recipe.logoBadgeColor || '#8b2635',
           categoryId: recipe.categoryId,
           baseWater: formatAmount(waterVal),
           ingredients: currentIngredients
@@ -2050,6 +2321,7 @@
         e.preventDefault();
         var err = document.getElementById('recipeFormError');
         var name = document.getElementById('recipeNameInput').value.trim();
+        var brandLabel = document.getElementById('recipeBrandInput').value.trim();
         var categoryId = document.getElementById('recipeCategorySelect').value;
         var baseWater = parseFloat(document.getElementById('recipeBaseWaterInput').value);
 
@@ -2095,6 +2367,14 @@
           return;
         }
 
+        var logoPayload = {
+          brandLabel: brandLabel,
+          logoType: state.draftLogo.type,
+          logoImage: state.draftLogo.type === 'image' ? state.draftLogo.image : '',
+          logoBadgeText: state.draftLogo.type === 'badge' ? (state.draftLogo.text.trim() || brandLabel.slice(0, 10) || 'شاي') : '',
+          logoBadgeColor: state.draftLogo.color || '#8b2635'
+        };
+
         if (state.editingRecipeId) {
           var idx = state.recipes.findIndex(function (r) { return r.id === state.editingRecipeId; });
           if (idx !== -1) {
@@ -2102,6 +2382,11 @@
               id: state.recipes[idx].id,
               categoryId: categoryId,
               name: name,
+              brandLabel: logoPayload.brandLabel,
+              logoType: logoPayload.logoType,
+              logoImage: logoPayload.logoImage,
+              logoBadgeText: logoPayload.logoBadgeText,
+              logoBadgeColor: logoPayload.logoBadgeColor,
               baseWater: baseWater,
               isFavorite: state.recipes[idx].isFavorite,
               isSample: false,
@@ -2117,6 +2402,11 @@
             id: generateId('rec'),
             categoryId: categoryId,
             name: name,
+            brandLabel: logoPayload.brandLabel,
+            logoType: logoPayload.logoType,
+            logoImage: logoPayload.logoImage,
+            logoBadgeText: logoPayload.logoBadgeText,
+            logoBadgeColor: logoPayload.logoBadgeColor,
             baseWater: baseWater,
             isFavorite: false,
             isSample: false,
@@ -2199,6 +2489,11 @@
           id: generateId('rec'),
           categoryId: src.categoryId,
           name: src.name.replace(/\s*\(تجريبي\)\s*/g, '') + ' (نسخة)',
+          brandLabel: src.brandLabel || '',
+          logoType: src.logoType || 'none',
+          logoImage: src.logoImage || '',
+          logoBadgeText: src.logoBadgeText || '',
+          logoBadgeColor: src.logoBadgeColor || '#8b2635',
           baseWater: src.baseWater,
           isFavorite: false,
           isSample: false,
@@ -2548,6 +2843,56 @@
             e.target.classList.remove('open');
           }
         });
+      });
+
+      /* Logo Editor Listeners */
+      document.getElementById('uploadLogoBtn').addEventListener('click', function () {
+        document.getElementById('logoFileInput').click();
+      });
+
+      document.getElementById('logoFileInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressLogoFile(file, function (dataUrl) {
+          state.draftLogo.type = 'image';
+          state.draftLogo.image = dataUrl;
+          updateLogoPreview();
+        });
+      });
+
+      document.getElementById('toggleBadgeLogoBtn').addEventListener('click', function () {
+        if (state.draftLogo.type === 'badge') {
+          state.draftLogo.type = 'none';
+        } else {
+          state.draftLogo.type = 'badge';
+          if (!state.draftLogo.text) {
+            var b = document.getElementById('recipeBrandInput').value.trim();
+            state.draftLogo.text = b ? b.slice(0, 10) : 'OBA';
+            document.getElementById('badgeTextInput').value = state.draftLogo.text;
+          }
+        }
+        updateLogoPreview();
+      });
+
+      document.getElementById('badgeTextInput').addEventListener('input', function (e) {
+        state.draftLogo.text = e.target.value;
+        state.draftLogo.type = 'badge';
+        updateLogoPreview();
+      });
+
+      document.getElementById('badgeColorSwatches').addEventListener('click', function (e) {
+        var col = e.target.getAttribute('data-swatch');
+        if (!col) return;
+        state.draftLogo.color = col;
+        state.draftLogo.type = 'badge';
+        updateLogoPreview();
+      });
+
+      document.getElementById('clearLogoBtn').addEventListener('click', function () {
+        state.draftLogo = { type: 'none', image: '', text: '', color: '#8b2635' };
+        document.getElementById('logoFileInput').value = '';
+        document.getElementById('badgeTextInput').value = '';
+        updateLogoPreview();
       });
 
       loadState();

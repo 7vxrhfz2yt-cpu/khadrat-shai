@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2c1810" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="خدرة شاي" />
+  <title>خدرة شاي</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%232c1810'/%3E%3Cpath d='M36 34 C38 48 41 60 39 74 C37 86 42 94 60 94 C78 94 83 86 81 74 C79 60 82 48 84 34 Z' fill='none' stroke='%23f5d5a7' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M40 49 C41 60 42 69 41 75 C40 84 44 90 60 90 C76 90 80 84 79 75 C78 69 79 60 80 49 Z' fill='%23c45a28' opacity='0.92'/%3E%3Cellipse cx='60' cy='34' rx='24' ry='4.5' fill='none' stroke='%23f5d5a7' stroke-width='3.5'/%3E%3Cpath d='M67 34 C72 20 88 18 93 26 C87 34 75 36 67 34 Z' fill='%234caf50' stroke='%23e8f5e9' stroke-width='2'/%3E%3Cpath d='M67 34 Q80 28 89 26' fill='none' stroke='%23e8f5e9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%232c1810'/%3E%3Cpath d='M36 34 C38 48 41 60 39 74 C37 86 42 94 60 94 C78 94 83 86 81 74 C79 60 82 48 84 34 Z' fill='none' stroke='%23f5d5a7' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M40 49 C41 60 42 69 41 75 C40 84 44 90 60 90 C76 90 80 84 79 75 C78 69 79 60 80 49 Z' fill='%23c45a28' opacity='0.92'/%3E%3Cellipse cx='60' cy='34' rx='24' ry='4.5' fill='none' stroke='%23f5d5a7' stroke-width='3.5'/%3E%3Cpath d='M67 34 C72 20 88 18 93 26 C87 34 75 36 67 34 Z' fill='%234caf50' stroke='%23e8f5e9' stroke-width='2'/%3E%3Cpath d='M67 34 Q80 28 89 26' fill='none' stroke='%23e8f5e9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-warm: #f4ece1;
+      --bg-warm-hover: #ebe0d0;
+      --border-light: #e5d8c5;
+      --border-strong: #cbb699;
+      --text-primary: #2c1810;
+      --text-secondary: #63483b;
+      --text-muted: #8c7060;
+      --accent-primary: #6f4e37;
+      --accent-primary-hover: #573c29;
+      --accent-gold: #b87c44;
+      --accent-gold-bg: #fdf3e7;
+      --accent-tea: #9a4426;
+      --success: #2f6f4e;
+      --success-bg: #eaf5ef;
+      --warn-bg: #fff6e5;
+      --warn-border: #e7c07b;
+      --warn-text: #8a5600;
+      --danger: #b53838;
+      --danger-bg: #fbeaea;
+      --star: #d99b26;
+      --shadow-sm: 0 2px 8px rgba(44, 24, 16, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 24, 16, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Segoe UI", Tahoma, "Arabic Typesetting", system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #2c1810 0%, #4b2e20 65%, #6f4e37 100%);
+      color: #faf6f0;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #e6d5c3;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-gold);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(184, 124, 68, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #a36a35;
+    }
+
+    .btn-brown {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-brown:hover:not(:disabled) {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-ghost-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #faf6f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-warm);
+    }
+
+    .btn-warn-soft {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+    }
+
+    .btn-warn-soft:hover:not(:disabled) {
+      background-color: #feebc8;
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f1c4c4;
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background-color: #f8d7d7;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Sample Notice Banner */
+    .sample-banner {
+      background-color: var(--accent-gold-bg);
+      border: 1px solid #e9cba8;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sample-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .sample-badge-inline {
+      background: var(--accent-gold);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Category Tabs */
+    .categories-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 16px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-tab:hover {
+      background-color: var(--bg-warm);
+      border-color: var(--border-strong);
+    }
+
+    .cat-tab.active {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 12px rgba(111, 78, 55, 0.25);
+    }
+
+    .cat-count {
+      background-color: rgba(44, 24, 16, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-tab.active .cat-count {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards & Panels */
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background-color: #fcf9f4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+    }
+
+    /* Recipe List Controls */
+    .list-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: #fff;
+    }
+
+    .fav-filter-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .fav-filter-btn.active {
+      background: #fff8e6;
+      border-color: var(--star);
+      color: #8a5c00;
+    }
+
+    /* Recipe Cards */
+    .recipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 640px;
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+
+    .recipe-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background-color: var(--bg-surface);
+      transition: all 0.16s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .recipe-card:hover {
+      border-color: var(--border-strong);
+      background-color: #fdfaf5;
+    }
+
+    .recipe-card.selected {
+      border-color: var(--accent-primary);
+      background-color: #fbf5ec;
+      box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.12);
+    }
+
+    .recipe-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .recipe-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .star-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #c2b29f;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover {
+      background: var(--bg-warm);
+    }
+
+    .star-btn.is-fav {
+      color: var(--star);
+    }
+
+    .recipe-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill {
+      background-color: var(--bg-warm);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .meta-pill.sample {
+      background-color: var(--accent-gold-bg);
+      color: #965e26;
+      border: 1px solid #ebd1b3;
+    }
+
+    .recipe-actions {
+      display: flex;
+      gap: 6px;
+      border-top: 1px dashed var(--border-light);
+      padding-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .icon-action-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-action-btn:hover {
+      background-color: var(--bg-warm);
+      color: var(--text-primary);
+    }
+
+    .icon-action-btn.delete:hover {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-color: #f1c4c4;
+    }
+
+    /* Quick Ratio Switcher inside Calculator */
+    .ratio-switcher-wrap {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .ratio-switcher-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ratio-switcher {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .ratio-pill-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-light);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .ratio-pill-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-warm);
+    }
+
+    .ratio-pill-btn.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+      color: var(--text-primary);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Calculator Area */
+    .calc-header-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .calc-title-group h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .calc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background-color: var(--bg-warm);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent {
+      background-color: var(--accent-gold-bg);
+      color: #8f5820;
+    }
+
+    /* Water Input Box */
+    .water-box {
+      background: linear-gradient(145deg, #fdfaf5 0%, #f5ece0 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .water-box-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .water-box-label label {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ratio-pill {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .water-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      min-width: 52px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn:hover {
+      background-color: var(--bg-warm);
+    }
+
+    .water-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .water-input {
+      width: 100%;
+      height: 54px;
+      padding: 10px 16px 10px 54px;
+      border: 2px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    .water-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(111, 78, 55, 0.16);
+    }
+
+    .water-unit-tag {
+      position: absolute;
+      left: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    .preset-btn.active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #ffffff;
+    }
+
+    /* Water Reset Notice */
+    .recalc-notice {
+      background-color: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .recalc-notice-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Results Section */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .results-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-water-highlight {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--bg-warm);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background-color: #fcf9f4;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .results-toolbar-hint {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .results-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-table-wrap {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    table.results-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.results-table th {
+      background-color: #f6efe5;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 1.5px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    table.results-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f2eae0;
+      vertical-align: middle;
+    }
+
+    table.results-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.results-table tr.is-manual td {
+      background-color: #fffbf2;
+    }
+
+    .ing-name-cell {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ing-base-cell {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .ing-edit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-ing-input {
+      width: 108px;
+      min-height: 42px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent-tea);
+      background-color: #ffffff;
+      text-align: center;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .result-ing-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.14);
+    }
+
+    .result-ing-input.manual-edited {
+      border-color: var(--accent-gold);
+      background-color: #fff9ee;
+      color: #8a4b08;
+    }
+
+    .ing-result-unit {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.auto {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.manual {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .reset-single-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-warm);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reset-single-btn:hover {
+      background-color: var(--bg-warm-hover);
+      color: var(--text-primary);
+    }
+
+    .warning-note {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f1c4c4;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 15, 10, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(28, 15, 10, 0.28);
+      overflow: hidden;
+    }
+
+    .modal form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background-color: #fcf9f4;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background-color: var(--bg-warm);
+    }
+
+    .modal-body {
+      padding: 20px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background-color: #fcf9f4;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      width: 100%;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.14);
+    }
+
+    .ingredients-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ingredients-editor-head h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .ingredient-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ingredient-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.1fr auto;
+      gap: 8px;
+      align-items: center;
+      background-color: var(--bg-page);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 580px) {
+      .ingredient-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ingredient-row .ing-name-input {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .remove-row-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-row-btn:hover {
+      background-color: #f6cdcd;
+    }
+
+    .form-error {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f1c4c4;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* Units Manager */
+    .units-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .unit-chip button {
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .inline-add-unit {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #2c1810;
+      color: #faf6f0;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .app-header {
+        padding: 14px;
+      }
+      .brand-text h1 {
+        font-size: 1.12rem;
+      }
+      .panel-body {
+        padding: 14px;
+      }
+      table.results-table th:nth-child(2),
+      table.results-table td:nth-child(2) {
+        display: none;
+      }
+      .result-ing-input {
+        width: 88px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+            <!-- بيالة شاهي -->
+            <path d="M14 14 C15.2 20 16.4 25 15.5 31 C14.6 36.5 17 40 24 40 C31 40 33.4 36.5 32.5 31 C31.6 25 32.8 20 34 14 Z" stroke="#f5d5a7" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 21 C16.5 25.5 16.8 29 16.4 31.8 C15.8 35.5 17.8 38 24 38 C30.2 38 32.2 35.5 31.6 31.8 C31.2 29 31.5 25.5 32 21 Z" fill="#c45a28" opacity="0.92"/>
+            <ellipse cx="24" cy="14" rx="10" ry="2.2" stroke="#f5d5a7" stroke-width="1.8"/>
+            <!-- ورقة نعناع -->
+            <path d="M27 14 C29.5 8 36.5 7 38.8 10.6 C36 14 30.8 15 27 14 Z" fill="#52b765" stroke="#e8f5e9" stroke-width="1.2"/>
+            <path d="M27 14 Q32.5 11.4 37 10.6" stroke="#e8f5e9" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>خدرة شاي</h1>
+          <p>حاسبة موزونات الشاي والقهوة بدقة</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost-light" id="openUnitsBtn">وحدات القياس</button>
+        <button type="button" class="btn btn-primary" id="newRecipeBtn">+ موزونة جديدة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sample-banner" id="sampleBanner" style="display: none;">
+      <div class="sample-banner-text">
+        <span class="sample-badge-inline">بيانات تجريبية</span>
+        <span>هذه موزونات تجريبية لتوضيح تعدد طرق التحضير؛ يمكنك تعديلها أو حذفها وإضافة موزوناتك الخاصة.</span>
+      </div>
+      <button type="button" class="btn btn-danger-soft btn-sm" id="clearSamplesBtn">حذف الموزونات التجريبية</button>
+    </div>
+
+    <nav class="categories-bar" id="categoriesBar" aria-label="أقسام المشروبات"></nav>
+
+    <div class="workspace">
+      <!-- قائمة الموزونات -->
+      <section class="panel" aria-label="قائمة الموزونات">
+        <div class="panel-header">
+          <h2 class="panel-title" id="sectionPanelTitle">الموزونات</h2>
+          <button type="button" class="btn btn-brown btn-sm" id="addInSectionBtn">+ إضافة موزونة</button>
+        </div>
+        <div class="panel-body">
+          <div class="list-filters">
+            <input type="search" class="search-input" id="recipeSearchInput" placeholder="ابحث عن موزونة..." aria-label="بحث عن موزونة" />
+            <button type="button" class="fav-filter-btn" id="favFilterBtn" title="عرض المفضلة فقط">
+              <span>★</span>
+              <span>المفضلة</span>
+            </button>
+          </div>
+          <div class="recipe-list" id="recipeList"></div>
+        </div>
+      </section>
+
+      <!-- الحاسبة التلقائية وعرض النتائج -->
+      <section class="panel" aria-label="الحاسبة التلقائية" id="calculatorPanel">
+        <div class="panel-body" id="calculatorBody"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- نافذة إضافة / تعديل موزونة -->
+  <div class="modal-backdrop" id="recipeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="recipeModalTitle">إضافة موزونة جديدة</h3>
+        <button type="button" class="close-btn" id="closeRecipeModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <form id="recipeForm" novalidate>
+        <div class="modal-body">
+          <div class="form-error" id="recipeFormError"></div>
+
+          <div class="form-group">
+            <label for="recipeNameInput">اسم الموزونة / طريقة التحضير</label>
+            <input type="text" id="recipeNameInput" class="form-control" placeholder="مثال: موزونة خفيفة، موزونة ثقيلة..." required />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recipeCategorySelect">المشروب (القسم)</label>
+              <select id="recipeCategorySelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="recipeBaseWaterInput">كمية الماء الأساسية (مل)</label>
+              <input type="number" id="recipeBaseWaterInput" class="form-control" min="1" step="any" placeholder="مثال: 1000" required />
+            </div>
+          </div>
+
+          <div class="ingredients-editor-head">
+            <h4>المكونات والمقادير الأساسية</h4>
+            <button type="button" class="btn btn-outline btn-sm" id="addIngredientRowBtn">+ إضافة مكون</button>
+          </div>
+
+          <div class="ingredient-rows" id="ingredientRowsContainer"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelRecipeModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn-brown" id="saveRecipeSubmitBtn">حفظ الموزونة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة وحدات القياس -->
+  <div class="modal-backdrop" id="unitsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="unitsModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="unitsModalTitle">إدارة وحدات القياس</h3>
+        <button type="button" class="close-btn" id="closeUnitsModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newUnitInput">إضافة وحدة قياس جديدة</label>
+          <div class="inline-add-unit">
+            <input type="text" id="newUnitInput" class="form-control" placeholder="مثال: كيس، فنجان، عود..." />
+            <button type="button" class="btn btn-brown" id="addUnitBtn">إضافة</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الوحدات المتوفرة</label>
+          <div class="units-chips" id="unitsChips"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="doneUnitsModalBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الحذف -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">تأكيد الحذف</h3>
+        <button type="button" class="close-btn" id="closeConfirmModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelConfirmBtn">إلغاء</button>
+        <button type="button" class="btn btn-danger-soft" id="acceptConfirmBtn">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'beverage_ratios_app_v1';
+
+      var CATEGORIES = [
+        { id: 'red_tea', name: 'الشاي الأحمر', icon: '🍵' },
+        { id: 'karak_tea', name: 'شاي الكرك', icon: '🫖' },
+        { id: 'milk_tea', name: 'شاي الحليب', icon: '🥛' },
+        { id: 'arabic_coffee', name: 'القهوة العربية', icon: '☕' },
+        { id: 'other', name: 'وصفات أخرى', icon: '✨' }
+      ];
+
+      var DEFAULT_UNITS = [
+        'جرام',
+        'مل',
+        'ملعقة صغيرة',
+        'ملعقة كبيرة',
+        'حبة',
+        'كوب',
+        'عود',
+        'رشة'
+      ];
+
+      var WATER_PRESETS = [250, 350, 500, 750, 1000, 1500, 2000];
+
+      function createSampleRecipes() {
+        return [
+          {
+            id: 'sample_red_tea_med',
+            categoryId: 'red_tea',
+            name: 'موزونة متوسطة (تجريبي)',
+            baseWater: 1000,
+            isFavorite: true,
+            isSample: true,
+            ingredients: [
+              { id: 'ing_1', name: 'الشاي', amount: 15, unit: 'جرام' },
+              { id: 'ing_2', name: 'السكر', amount: 80, unit: 'جرام' },
+              { id: 'ing_3', name: 'الهيل', amount: 4, unit: 'جرام' }
+            ]
+          },
+          {
+            id: 'sample_red_tea_light',
+            categoryId: 'red_tea',
+            name: 'موزونة خفيفة (تجريبي)',
+            baseWater: 1000,
+            isFavorite: false,
+            isSample: true,
+            ingredients: [
+              { id: 'ing_4', name: 'الشاي', amount: 10, unit: 'جرام' },
+              { id: 'ing_5', name: 'السكر', amount: 55, unit: 'جرام' }
+            ]
+          },
+          {
+            id: 'sample_karak_1',
+            categoryId: 'karak_tea',
+            name: 'كرك مضبوط بالهيل (تجريبي)',
+            baseWater: 1000,
+            isFavorite: false,
+            isSample: true,
+            ingredients: [
+              { id: 'ing_6', name: 'شاي أسود خشن', amount: 25, unit: 'جرام' },
+              { id: 'ing_7', name: 'حليب مبخر', amount: 340, unit: 'مل' },
+              { id: 'ing_8', name: 'السكر', amount: 60, unit: 'جرام' },
+              { id: 'ing_9', name: 'حبات هيل', amount: 5, unit: 'حبة' }
+            ]
+          },
+          {
+            id: 'sample_arabic_coffee_1',
+            categoryId: 'arabic_coffee',
+            name: 'قهوة متوسطة شقراء (تجريبي)',
+            baseWater: 1000,
+            isFavorite: true,
+            isSample: true,
+            ingredients: [
+              { id: 'ing_10', name: 'بن عربي مطحون', amount: 45, unit: 'جرام' },
+              { id: 'ing_11', name: 'هيل مطحون', amount: 10, unit: 'جرام' },
+              { id: 'ing_12', name: 'زعفران', amount: 1, unit: 'رشة' }
+            ]
+          }
+        ];
+      }
+
+      var state = {
+        recipes: [],
+        customUnits: [],
+        activeCategoryId: 'red_tea',
+        selectedRecipeId: null,
+        targetWater: 500,
+        searchQuery: '',
+        onlyFavorites: false,
+        editingRecipeId: null,
+        confirmCallback: null,
+        manualOverrides: {},
+        clearedOverridesBackup: null,
+        showRecalcNotice: false
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.recipes)) {
+              state.recipes = parsed.recipes;
+            }
+            if (Array.isArray(parsed.customUnits)) {
+              state.customUnits = parsed.customUnits;
+            }
+            if (parsed.activeCategoryId && getCategoryById(parsed.activeCategoryId)) {
+              state.activeCategoryId = parsed.activeCategoryId;
+            }
+            if (typeof parsed.targetWater === 'number' && parsed.targetWater > 0) {
+              state.targetWater = parsed.targetWater;
+            }
+            if (parsed.selectedRecipeId) {
+              state.selectedRecipeId = parsed.selectedRecipeId;
+            }
+            return;
+          }
+        } catch (e) {
+          // تعذّر الوصول إلى التخزين المحلي
+        }
+        state.recipes = createSampleRecipes();
+        state.selectedRecipeId = state.recipes[0].id;
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            recipes: state.recipes,
+            customUnits: state.customUnits,
+            activeCategoryId: state.activeCategoryId,
+            selectedRecipeId: state.selectedRecipeId,
+            targetWater: state.targetWater
+          }));
+        } catch (e) {
+          // تجاهل أخطاء الحفظ في وضع التصفح الخاص
+        }
+      }
+
+      function generateId(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function getAllUnits() {
+        var seen = {};
+        var all = [];
+        DEFAULT_UNITS.concat(state.customUnits).forEach(function (u) {
+          if (u && !seen[u]) {
+            seen[u] = true;
+            all.push(u);
+          }
+        });
+        return all;
+      }
+
+      function getCategoryById(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        }
+        return null;
+      }
+
+      function formatAmount(num) {
+        if (!isFinite(num) || isNaN(num) || num < 0) return '0';
+        var rounded = Math.round(num * 100) / 100;
+        if (Math.abs(rounded - Math.round(rounded)) < 0.0001) {
+          return String(Math.round(rounded));
+        }
+        return String(parseFloat(rounded.toFixed(2)));
+      }
+
+      function calculateScaledAmount(baseIngredientAmount, targetWater, baseWater) {
+        if (!baseWater || baseWater <= 0 || !targetWater || targetWater < 0) return 0;
+        return (baseIngredientAmount * targetWater) / baseWater;
+      }
+
+      function hasManualOverrides() {
+        return Object.keys(state.manualOverrides).length > 0;
+      }
+
+      function clearManualOverrides() {
+        state.manualOverrides = {};
+        state.clearedOverridesBackup = null;
+        state.showRecalcNotice = false;
+      }
+
+      function handleWaterChanged(newWaterValue) {
+        if (hasManualOverrides()) {
+          state.clearedOverridesBackup = Object.assign({}, state.manualOverrides);
+          state.manualOverrides = {};
+          state.showRecalcNotice = true;
+        }
+        state.targetWater = newWaterValue;
+        var num = parseFloat(newWaterValue);
+        if (!isNaN(num) && num > 0) saveState();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function getFilteredRecipesForCategory(catId) {
+        var q = state.searchQuery.trim().toLowerCase();
+        var list = state.recipes.filter(function (r) {
+          if (r.categoryId !== catId) return false;
+          if (state.onlyFavorites && !r.isFavorite) return false;
+          if (q && r.name.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        list.sort(function (a, b) {
+          if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
+          return 0;
+        });
+        return list;
+      }
+
+      function ensureSelectedRecipeValid() {
+        var inCat = state.recipes.filter(function (r) {
+          return r.categoryId === state.activeCategoryId;
+        });
+        var existsInCat = inCat.some(function (r) {
+          return r.id === state.selectedRecipeId;
+        });
+        if (!existsInCat) {
+          var fav = inCat.find(function (r) { return r.isFavorite; });
+          state.selectedRecipeId = fav ? fav.id : (inCat[0] ? inCat[0].id : null);
+          clearManualOverrides();
+        }
+      }
+
+      function renderSampleBanner() {
+        var hasSamples = state.recipes.some(function (r) { return r.isSample; });
+        document.getElementById('sampleBanner').style.display = hasSamples ? 'flex' : 'none';
+      }
+
+      function renderCategories() {
+        var bar = document.getElementById('categoriesBar');
+        bar.innerHTML = CATEGORIES.map(function (cat) {
+          var count = state.recipes.filter(function (r) { return r.categoryId === cat.id; }).length;
+          var activeClass = cat.id === state.activeCategoryId ? ' active' : '';
+          return (
+            '<button type="button" class="cat-tab' + activeClass + '" data-cat-id="' + cat.id + '">' +
+              '<span>' + cat.icon + '</span>' +
+              '<span>' + escapeHtml(cat.name) + '</span>' +
+              '<span class="cat-count">' + count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderRecipeList() {
+        var cat = getCategoryById(state.activeCategoryId);
+        document.getElementById('sectionPanelTitle').textContent = (cat ? cat.icon + ' موزونات ' + cat.name : 'الموزونات');
+
+        var favBtn = document.getElementById('favFilterBtn');
+        favBtn.classList.toggle('active', state.onlyFavorites);
+
+        var listEl = document.getElementById('recipeList');
+        var list = getFilteredRecipesForCategory(state.activeCategoryId);
+
+        if (list.length === 0) {
+          var totalInCat = state.recipes.filter(function (r) { return r.categoryId === state.activeCategoryId; }).length;
+          var msg = totalInCat === 0
+            ? 'لا توجد موزونات في هذا القسم بعد.'
+            : 'لا توجد موزونات مطابقة للبحث أو التصفية.';
+          listEl.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-state-icon">🫖</div>' +
+              '<h3>' + msg + '</h3>' +
+              '<p>أضف موزونة جديدة (خفيفة، متوسطة، ثقيلة، أو خاصة) لحسابها تلقائيًا.</p>' +
+              '<button type="button" class="btn btn-brown btn-sm" id="emptyAddRecipeBtn">+ إضافة موزونة</button>' +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = list.map(function (recipe) {
+          var isSelected = recipe.id === state.selectedRecipeId;
+          var favClass = recipe.isFavorite ? ' is-fav' : '';
+          var samplePill = recipe.isSample ? '<span class="meta-pill sample">تجريبية</span>' : '';
+          return (
+            '<article class="recipe-card' + (isSelected ? ' selected' : '') + '" data-recipe-id="' + escapeHtml(recipe.id) + '">' +
+              '<div class="recipe-card-top">' +
+                '<div class="recipe-name">' + escapeHtml(recipe.name) + '</div>' +
+                '<button type="button" class="star-btn' + favClass + '" data-action="favorite" data-id="' + escapeHtml(recipe.id) + '" title="' + (recipe.isFavorite ? 'إزالة من المفضلة' : 'تحديد كمفضلة') + '" aria-label="تحديد كمفضلة">' +
+                  (recipe.isFavorite ? '★' : '☆') +
+                '</button>' +
+              '</div>' +
+              '<div class="recipe-meta">' +
+                '<span class="meta-pill">الأساس: ' + formatAmount(recipe.baseWater) + ' مل</span>' +
+                '<span class="meta-pill">' + recipe.ingredients.length + ' مكونات</span>' +
+                samplePill +
+              '</div>' +
+              '<div class="recipe-actions">' +
+                '<button type="button" class="icon-action-btn" data-action="edit" data-id="' + escapeHtml(recipe.id) + '">تعديل</button>' +
+                '<button type="button" class="icon-action-btn" data-action="duplicate" data-id="' + escapeHtml(recipe.id) + '">نسخ</button>' +
+                '<button type="button" class="icon-action-btn delete" data-action="delete" data-id="' + escapeHtml(recipe.id) + '">حذف</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function getSelectedRecipe() {
+        if (!state.selectedRecipeId) return null;
+        return state.recipes.find(function (r) { return r.id === state.selectedRecipeId; }) || null;
+      }
+
+      function updateToolbarState() {
+        var manualCount = Object.keys(state.manualOverrides).length;
+        var resetBtn = document.getElementById('resetResultsBtn');
+        var saveNewBtn = document.getElementById('saveAsNewRatioBtn');
+        var hintEl = document.getElementById('resultsToolbarHint');
+
+        if (resetBtn) resetBtn.disabled = manualCount === 0;
+        if (saveNewBtn) saveNewBtn.disabled = false;
+        if (hintEl) {
+          hintEl.textContent = manualCount > 0
+            ? 'تم تعديل ' + manualCount + ' مكون يدويًا — الموزونة الأصلية محفوظة كما هي.'
+            : 'يمكنك تعديل كمية أي مكون بالجدول بشكل مستقل دون التأثير على الباقي.';
+        }
+      }
+
+      function renderResultsOnly() {
+        var recipe = getSelectedRecipe();
+        if (!recipe) return;
+
+        var waterVal = parseFloat(state.targetWater);
+        var validWater = !isNaN(waterVal) && waterVal > 0;
+        var ratioEl = document.getElementById('ratioPill');
+        var resultsArea = document.getElementById('resultsArea');
+        var presets = document.querySelectorAll('.preset-btn');
+
+        presets.forEach(function (btn) {
+          var pVal = parseFloat(btn.getAttribute('data-water'));
+          btn.classList.toggle('active', validWater && pVal === waterVal);
+        });
+
+        if (ratioEl) {
+          if (validWater) {
+            var ratio = waterVal / recipe.baseWater;
+            ratioEl.textContent = 'معامل الضرب: ' + formatAmount(ratio) + '×';
+          } else {
+            ratioEl.textContent = 'أدخل كمية ماء صحيحة';
+          }
+        }
+
+        if (!resultsArea) return;
+
+        if (!validWater) {
+          resultsArea.innerHTML =
+            '<div class="warning-note">يرجى إدخال كمية ماء أكبر من صفر لحساب المكونات بدقة.</div>';
+          return;
+        }
+
+        var noticeHtml = '';
+        if (state.showRecalcNotice) {
+          noticeHtml =
+            '<div class="recalc-notice" id="recalcNotice">' +
+              '<span>تمت إعادة حساب جميع المكونات تلقائيًا لكمية الماء الجديدة، ولم تعد التعديلات اليدوية السابقة مطبقة.</span>' +
+              '<div class="recalc-notice-actions">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="restoreOverridesBtn">استعادة التعديلات اليدوية</button>' +
+                '<button type="button" class="btn btn-sm" id="dismissRecalcNoticeBtn">إخفاء</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        var rowsHtml = recipe.ingredients.map(function (ing) {
+          var autoScaled = calculateScaledAmount(ing.amount, waterVal, recipe.baseWater);
+          var hasOverride = Object.prototype.hasOwnProperty.call(state.manualOverrides, ing.id);
+          var displayVal = hasOverride ? state.manualOverrides[ing.id] : formatAmount(autoScaled);
+          var statusPill = hasOverride
+            ? '<span class="status-pill manual">معدّل يدويًا</span>'
+            : '<span class="status-pill auto">تلقائي</span>';
+          var resetSingleBtn = hasOverride
+            ? '<button type="button" class="reset-single-btn" data-reset-ing="' + escapeHtml(ing.id) + '" title="إعادة للقيمة التلقائية">↺</button>'
+            : '';
+
+          return (
+            '<tr class="' + (hasOverride ? 'is-manual' : '') + '" data-row-ing="' + escapeHtml(ing.id) + '">' +
+              '<td class="ing-name-cell">' + escapeHtml(ing.name) + '</td>' +
+              '<td class="ing-base-cell">' + formatAmount(ing.amount) + ' ' + escapeHtml(ing.unit) + ' / ' + formatAmount(recipe.baseWater) + ' مل</td>' +
+              '<td>' +
+                '<div class="ing-edit-wrap">' +
+                  '<input type="number" class="result-ing-input' + (hasOverride ? ' manual-edited' : '') + '" data-ing-input="' + escapeHtml(ing.id) + '" min="0" step="any" value="' + escapeHtml(displayVal) + '" inputmode="decimal" aria-label="كمية ' + escapeHtml(ing.name) + '" />' +
+                  '<span class="ing-result-unit">' + escapeHtml(ing.unit) + '</span>' +
+                  resetSingleBtn +
+                '</div>' +
+              '</td>' +
+              '<td class="ing-status-cell">' + statusPill + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        resultsArea.innerHTML =
+          noticeHtml +
+          '<div class="results-header">' +
+            '<div class="results-title">' + escapeHtml(recipe.name) + ' – الكمية المطلوبة</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="results-water-highlight">كمية الماء: ' + formatAmount(waterVal) + ' مل</span>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="copyResultsBtn">نسخ المقادير</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="results-toolbar">' +
+            '<span class="results-toolbar-hint" id="resultsToolbarHint"></span>' +
+            '<div class="results-toolbar-actions">' +
+              '<button type="button" class="btn btn-warn-soft btn-sm" id="resetResultsBtn">إعادة ضبط المقادير</button>' +
+              '<button type="button" class="btn btn-brown btn-sm" id="saveAsNewRatioBtn">حفظ كموزونة جديدة</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="results-table-wrap">' +
+            '<table class="results-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>المكون</th>' +
+                  '<th>في الموزونة الأساسية</th>' +
+                  '<th>الكمية المطلوبة (قابلة للتعديل)</th>' +
+                  '<th>الحالة</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+
+        updateToolbarState();
+      }
+
+      function renderCalculator() {
+        var body = document.getElementById('calculatorBody');
+        var recipe = getSelectedRecipe();
+
+        if (!recipe) {
+          var cat = getCategoryById(state.activeCategoryId);
+          body.innerHTML =
+            '<div class="empty-state" style="padding: 56px 20px;">' +
+              '<div class="empty-state-icon">☕</div>' +
+              '<h3>اختر موزونة أو أضف موزونة جديدة في قسم ' + escapeHtml(cat ? cat.name : '') + '</h3>' +
+              '<p>عند اختيار الموزونة ستظهر لك الحاسبة التلقائية مع إمكانية تعديل كل مكون بشكل مستقل.</p>' +
+              '<button type="button" class="btn btn-primary" id="calcEmptyAddBtn">+ إنشاء موزونة جديدة</button>' +
+            '</div>';
+          return;
+        }
+
+        var catObj = getCategoryById(recipe.categoryId);
+        var catRecipes = getFilteredRecipesForCategory(state.activeCategoryId);
+        var switcherHtml = '';
+        if (catRecipes.length > 1) {
+          switcherHtml =
+            '<div class="ratio-switcher-wrap">' +
+              '<div class="ratio-switcher-label">التنقل السريع بين موزونات ' + escapeHtml(catObj ? catObj.name : '') + ':</div>' +
+              '<div class="ratio-switcher">' +
+                catRecipes.map(function (r) {
+                  var active = r.id === recipe.id ? ' active' : '';
+                  var star = r.isFavorite ? '★ ' : '';
+                  return '<button type="button" class="ratio-pill-btn' + active + '" data-switch-recipe="' + escapeHtml(r.id) + '">' + star + escapeHtml(r.name) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+        }
+
+        var presetsHtml = WATER_PRESETS.map(function (val) {
+          var active = parseFloat(state.targetWater) === val ? ' active' : '';
+          return '<button type="button" class="preset-btn' + active + '" data-water="' + val + '">' + val + ' مل</button>';
+        }).join('');
+
+        body.innerHTML =
+          switcherHtml +
+          '<div class="calc-header-info">' +
+            '<div class="calc-title-group">' +
+              '<h2>' + escapeHtml(recipe.name) + '</h2>' +
+              '<div class="calc-badges">' +
+                '<span class="badge">' + (catObj ? catObj.icon + ' ' + escapeHtml(catObj.name) : '') + '</span>' +
+                '<span class="badge badge-accent">الماء الأساسي: ' + formatAmount(recipe.baseWater) + ' مل</span>' +
+                (recipe.isFavorite ? '<span class="badge" style="background:#fff8e6;color:#8a5c00;">★ مفضلة</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="calcEditBtn">تعديل الموزونة</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="calcDuplicateBtn">نسخ</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="water-box">' +
+            '<div class="water-box-label">' +
+              '<label for="targetWaterInput">كمية الماء التي تريد تحضيرها الآن:</label>' +
+              '<span class="ratio-pill" id="ratioPill"></span>' +
+            '</div>' +
+            '<div class="water-input-row">' +
+              '<button type="button" class="step-btn" id="waterMinusBtn" title="إنقاص 50 مل">-50</button>' +
+              '<div class="water-input-wrap">' +
+                '<input type="number" id="targetWaterInput" class="water-input" min="1" step="any" value="' + escapeHtml(state.targetWater) + '" inputmode="decimal" />' +
+                '<span class="water-unit-tag">مل</span>' +
+              '</div>' +
+              '<button type="button" class="step-btn" id="waterPlusBtn" title="زيادة 50 مل">+50</button>' +
+            '</div>' +
+            '<div class="presets-row">' + presetsHtml + '</div>' +
+          '</div>' +
+
+          '<div id="resultsArea"></div>';
+
+        renderResultsOnly();
+      }
+
+      function renderAll() {
+        ensureSelectedRecipeValid();
+        renderSampleBanner();
+        renderCategories();
+        renderRecipeList();
+        renderCalculator();
+      }
+
+      /* Modal: Recipe Add/Edit/Save-As-New */
+      function populateCategorySelect(selectedId) {
+        var select = document.getElementById('recipeCategorySelect');
+        select.innerHTML = CATEGORIES.map(function (c) {
+          return '<option value="' + c.id + '"' + (c.id === selectedId ? ' selected' : '') + '>' + c.icon + ' ' + escapeHtml(c.name) + '</option>';
+        }).join('');
+      }
+
+      function buildUnitOptionsHtml(selectedUnit) {
+        var units = getAllUnits();
+        if (selectedUnit && units.indexOf(selectedUnit) === -1) {
+          units.push(selectedUnit);
+        }
+        return units.map(function (u) {
+          return '<option value="' + escapeHtml(u) + '"' + (u === selectedUnit ? ' selected' : '') + '>' + escapeHtml(u) + '</option>';
+        }).join('');
+      }
+
+      function addIngredientRow(name, amount, unit) {
+        var container = document.getElementById('ingredientRowsContainer');
+        var row = document.createElement('div');
+        row.className = 'ingredient-row';
+        row.innerHTML =
+          '<input type="text" class="form-control ing-name-input" placeholder="اسم المكون (مثل: الشاي)" value="' + escapeHtml(name || '') + '" required />' +
+          '<input type="number" class="form-control ing-amount-input" placeholder="الكمية" min="0.01" step="any" value="' + (amount !== undefined && amount !== '' ? escapeHtml(amount) : '') + '" required />' +
+          '<select class="form-control ing-unit-select">' + buildUnitOptionsHtml(unit || 'جرام') + '</select>' +
+          '<button type="button" class="remove-row-btn" title="حذف المكون" aria-label="حذف المكون">×</button>';
+        container.appendChild(row);
+      }
+
+      function openRecipeModal(recipeToEdit, prefillNewFromResults) {
+        var modal = document.getElementById('recipeModalBackdrop');
+        var title = document.getElementById('recipeModalTitle');
+        var err = document.getElementById('recipeFormError');
+        err.classList.remove('visible');
+        err.textContent = '';
+
+        var rowsContainer = document.getElementById('ingredientRowsContainer');
+        rowsContainer.innerHTML = '';
+
+        if (recipeToEdit) {
+          state.editingRecipeId = recipeToEdit.id;
+          title.textContent = 'تعديل الموزونة';
+          document.getElementById('recipeNameInput').value = recipeToEdit.name;
+          populateCategorySelect(recipeToEdit.categoryId);
+          document.getElementById('recipeBaseWaterInput').value = recipeToEdit.baseWater;
+          recipeToEdit.ingredients.forEach(function (ing) {
+            addIngredientRow(ing.name, ing.amount, ing.unit);
+          });
+        } else if (prefillNewFromResults) {
+          state.editingRecipeId = null;
+          title.textContent = 'حفظ كموزونة جديدة';
+          document.getElementById('recipeNameInput').value = prefillNewFromResults.name;
+          populateCategorySelect(prefillNewFromResults.categoryId);
+          document.getElementById('recipeBaseWaterInput').value = prefillNewFromResults.baseWater;
+          prefillNewFromResults.ingredients.forEach(function (ing) {
+            addIngredientRow(ing.name, ing.amount, ing.unit);
+          });
+        } else {
+          state.editingRecipeId = null;
+          title.textContent = 'إضافة موزونة جديدة';
+          document.getElementById('recipeNameInput').value = '';
+          populateCategorySelect(state.activeCategoryId);
+          document.getElementById('recipeBaseWaterInput').value = '1000';
+          addIngredientRow('', '', 'جرام');
+          addIngredientRow('', '', 'جرام');
+        }
+
+        modal.classList.add('open');
+        setTimeout(function () {
+          document.getElementById('recipeNameInput').focus();
+        }, 50);
+      }
+
+      function openSaveAsNewModal() {
+        var recipe = getSelectedRecipe();
+        if (!recipe) return;
+        var waterVal = parseFloat(state.targetWater);
+        if (isNaN(waterVal) || waterVal <= 0) {
+          showToast('أدخل كمية ماء صحيحة أولاً');
+          return;
+        }
+        var currentIngredients = recipe.ingredients.map(function (ing) {
+          var hasOverride = Object.prototype.hasOwnProperty.call(state.manualOverrides, ing.id);
+          var amountVal = hasOverride
+            ? parseFloat(state.manualOverrides[ing.id])
+            : calculateScaledAmount(ing.amount, waterVal, recipe.baseWater);
+          if (isNaN(amountVal) || amountVal < 0) amountVal = 0;
+          return {
+            name: ing.name,
+            amount: formatAmount(amountVal),
+            unit: ing.unit
+          };
+        });
+        openRecipeModal(null, {
+          name: recipe.name.replace(/\s*\(تجريبي\)\s*/g, '') + ' (موزونة جديدة)',
+          categoryId: recipe.categoryId,
+          baseWater: formatAmount(waterVal),
+          ingredients: currentIngredients
+        });
+      }
+
+      function closeRecipeModal() {
+        document.getElementById('recipeModalBackdrop').classList.remove('open');
+        state.editingRecipeId = null;
+      }
+
+      function handleRecipeFormSubmit(e) {
+        e.preventDefault();
+        var err = document.getElementById('recipeFormError');
+        var name = document.getElementById('recipeNameInput').value.trim();
+        var categoryId = document.getElementById('recipeCategorySelect').value;
+        var baseWater = parseFloat(document.getElementById('recipeBaseWaterInput').value);
+
+        if (!name) {
+          err.textContent = 'يرجى كتابة اسم الموزونة.';
+          err.classList.add('visible');
+          return;
+        }
+        if (isNaN(baseWater) || baseWater <= 0) {
+          err.textContent = 'يرجى إدخال كمية ماء أساسية صحيحة أكبر من صفر.';
+          err.classList.add('visible');
+          return;
+        }
+
+        var rowEls = document.querySelectorAll('#ingredientRowsContainer .ingredient-row');
+        var ingredients = [];
+        for (var i = 0; i < rowEls.length; i++) {
+          var ingName = rowEls[i].querySelector('.ing-name-input').value.trim();
+          var ingAmount = parseFloat(rowEls[i].querySelector('.ing-amount-input').value);
+          var ingUnit = rowEls[i].querySelector('.ing-unit-select').value;
+          if (!ingName && isNaN(ingAmount)) continue;
+          if (!ingName) {
+            err.textContent = 'يرجى كتابة اسم كل مكون.';
+            err.classList.add('visible');
+            return;
+          }
+          if (isNaN(ingAmount) || ingAmount <= 0) {
+            err.textContent = 'يرجى إدخال كمية صحيحة أكبر من صفر للمكون: ' + ingName;
+            err.classList.add('visible');
+            return;
+          }
+          ingredients.push({
+            id: generateId('ing'),
+            name: ingName,
+            amount: ingAmount,
+            unit: ingUnit
+          });
+        }
+
+        if (ingredients.length === 0) {
+          err.textContent = 'يجب إضافة مكون واحد على الأقل للموزونة.';
+          err.classList.add('visible');
+          return;
+        }
+
+        if (state.editingRecipeId) {
+          var idx = state.recipes.findIndex(function (r) { return r.id === state.editingRecipeId; });
+          if (idx !== -1) {
+            state.recipes[idx] = {
+              id: state.recipes[idx].id,
+              categoryId: categoryId,
+              name: name,
+              baseWater: baseWater,
+              isFavorite: state.recipes[idx].isFavorite,
+              isSample: false,
+              ingredients: ingredients
+            };
+            state.activeCategoryId = categoryId;
+            state.selectedRecipeId = state.recipes[idx].id;
+            clearManualOverrides();
+            showToast('تم تحديث الموزونة بنجاح');
+          }
+        } else {
+          var newRecipe = {
+            id: generateId('rec'),
+            categoryId: categoryId,
+            name: name,
+            baseWater: baseWater,
+            isFavorite: false,
+            isSample: false,
+            ingredients: ingredients
+          };
+          state.recipes.unshift(newRecipe);
+          state.activeCategoryId = categoryId;
+          state.selectedRecipeId = newRecipe.id;
+          clearManualOverrides();
+          showToast('تمت إضافة الموزونة وحفظها');
+        }
+
+        saveState();
+        closeRecipeModal();
+        renderAll();
+      }
+
+      /* Units Modal */
+      function renderUnitsChips() {
+        var container = document.getElementById('unitsChips');
+        var html = DEFAULT_UNITS.map(function (u) {
+          return '<span class="unit-chip">' + escapeHtml(u) + '</span>';
+        }).join('');
+
+        html += state.customUnits.map(function (u) {
+          return (
+            '<span class="unit-chip" style="background:#fdf3e7;border-color:#e9cba8;">' +
+              '<span>' + escapeHtml(u) + '</span>' +
+              '<button type="button" data-remove-unit="' + escapeHtml(u) + '" title="حذف الوحدة">×</button>' +
+            '</span>'
+          );
+        }).join('');
+
+        container.innerHTML = html;
+      }
+
+      function openUnitsModal() {
+        renderUnitsChips();
+        document.getElementById('newUnitInput').value = '';
+        document.getElementById('unitsModalBackdrop').classList.add('open');
+      }
+
+      function closeUnitsModal() {
+        document.getElementById('unitsModalBackdrop').classList.remove('open');
+      }
+
+      function addCustomUnit() {
+        var input = document.getElementById('newUnitInput');
+        var val = input.value.trim();
+        if (!val) return;
+        if (getAllUnits().indexOf(val) !== -1) {
+          showToast('هذه الوحدة موجودة بالفعل');
+          return;
+        }
+        state.customUnits.push(val);
+        saveState();
+        input.value = '';
+        renderUnitsChips();
+        showToast('تمت إضافة وحدة: ' + val);
+      }
+
+      /* Confirm Modal */
+      function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalMessage').textContent = message;
+        state.confirmCallback = onConfirm;
+        document.getElementById('confirmModalBackdrop').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirmModalBackdrop').classList.remove('open');
+        state.confirmCallback = null;
+      }
+
+      /* Recipe Actions */
+      function duplicateRecipe(id) {
+        var src = state.recipes.find(function (r) { return r.id === id; });
+        if (!src) return;
+        var copy = {
+          id: generateId('rec'),
+          categoryId: src.categoryId,
+          name: src.name.replace(/\s*\(تجريبي\)\s*/g, '') + ' (نسخة)',
+          baseWater: src.baseWater,
+          isFavorite: false,
+          isSample: false,
+          ingredients: src.ingredients.map(function (ing) {
+            return { id: generateId('ing'), name: ing.name, amount: ing.amount, unit: ing.unit };
+          })
+        };
+        state.recipes.unshift(copy);
+        state.selectedRecipeId = copy.id;
+        clearManualOverrides();
+        saveState();
+        renderAll();
+        showToast('تم نسخ الموزونة');
+      }
+
+      function toggleFavorite(id) {
+        var rec = state.recipes.find(function (r) { return r.id === id; });
+        if (!rec) return;
+        rec.isFavorite = !rec.isFavorite;
+        saveState();
+        renderAll();
+        showToast(rec.isFavorite ? 'أُضيفت إلى المفضلة ★' : 'أُزيلت من المفضلة');
+      }
+
+      function deleteRecipe(id) {
+        var rec = state.recipes.find(function (r) { return r.id === id; });
+        if (!rec) return;
+        openConfirmModal(
+          'حذف الموزونة',
+          'هل تريد حذف "' + rec.name + '" نهائيًا؟',
+          function () {
+            state.recipes = state.recipes.filter(function (r) { return r.id !== id; });
+            if (state.selectedRecipeId === id) clearManualOverrides();
+            saveState();
+            renderAll();
+            showToast('تم حذف الموزونة');
+          }
+        );
+      }
+
+      function copyResultsToClipboard() {
+        var recipe = getSelectedRecipe();
+        if (!recipe) return;
+        var waterVal = parseFloat(state.targetWater);
+        if (isNaN(waterVal) || waterVal <= 0) return;
+
+        var lines = [
+          recipe.name + ' – الكمية المطلوبة',
+          'كمية الماء: ' + formatAmount(waterVal) + ' مل',
+          ''
+        ];
+        recipe.ingredients.forEach(function (ing) {
+          var hasOverride = Object.prototype.hasOwnProperty.call(state.manualOverrides, ing.id);
+          var val = hasOverride
+            ? state.manualOverrides[ing.id]
+            : formatAmount(calculateScaledAmount(ing.amount, waterVal, recipe.baseWater));
+          lines.push('• ' + ing.name + ': ' + val + ' ' + ing.unit + (hasOverride ? ' (معدّل يدويًا)' : ''));
+        });
+        var text = lines.join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('تم نسخ المقادير بنجاح');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ المقادير بنجاح');
+        } catch (e) {
+          showToast('تعذر النسخ التلقائي');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* Event Delegation & Listeners */
+      document.getElementById('categoriesBar').addEventListener('click', function (e) {
+        var btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        state.activeCategoryId = btn.getAttribute('data-cat-id');
+        state.searchQuery = '';
+        document.getElementById('recipeSearchInput').value = '';
+        clearManualOverrides();
+        ensureSelectedRecipeValid();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('recipeSearchInput').addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        renderRecipeList();
+      });
+
+      document.getElementById('favFilterBtn').addEventListener('click', function () {
+        state.onlyFavorites = !state.onlyFavorites;
+        renderRecipeList();
+      });
+
+      document.getElementById('recipeList').addEventListener('click', function (e) {
+        if (e.target.closest('#emptyAddRecipeBtn')) {
+          openRecipeModal(null);
+          return;
+        }
+        var actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          e.stopPropagation();
+          var action = actionBtn.getAttribute('data-action');
+          var id = actionBtn.getAttribute('data-id');
+          if (action === 'favorite') toggleFavorite(id);
+          else if (action === 'edit') {
+            var rec = state.recipes.find(function (r) { return r.id === id; });
+            if (rec) openRecipeModal(rec);
+          } else if (action === 'duplicate') duplicateRecipe(id);
+          else if (action === 'delete') deleteRecipe(id);
+          return;
+        }
+
+        var card = e.target.closest('.recipe-card');
+        if (card) {
+          var nextId = card.getAttribute('data-recipe-id');
+          if (nextId !== state.selectedRecipeId) {
+            state.selectedRecipeId = nextId;
+            clearManualOverrides();
+            saveState();
+            renderRecipeList();
+            renderCalculator();
+          }
+        }
+      });
+
+      document.getElementById('calculatorBody').addEventListener('input', function (e) {
+        if (e.target.id === 'targetWaterInput') {
+          handleWaterChanged(e.target.value);
+          renderResultsOnly();
+          return;
+        }
+
+        var ingId = e.target.getAttribute('data-ing-input');
+        if (ingId) {
+          var rawVal = e.target.value;
+          var parsedVal = parseFloat(rawVal);
+          if (rawVal === '' || isNaN(parsedVal) || parsedVal < 0) {
+            return;
+          }
+          state.manualOverrides[ingId] = formatAmount(parsedVal);
+          state.showRecalcNotice = false;
+
+          // تحديث الصف الحالي فقط دون إعادة رسم الجدول حتى لا يفقد المؤشر تركيزه
+          var row = document.querySelector('tr[data-row-ing="' + ingId + '"]');
+          if (row) {
+            row.classList.add('is-manual');
+            e.target.classList.add('manual-edited');
+            var statusCell = row.querySelector('.ing-status-cell');
+            if (statusCell) {
+              statusCell.innerHTML = '<span class="status-pill manual">معدّل يدويًا</span>';
+            }
+            var wrap = row.querySelector('.ing-edit-wrap');
+            if (wrap && !wrap.querySelector('[data-reset-ing]')) {
+              var resetBtn = document.createElement('button');
+              resetBtn.type = 'button';
+              resetBtn.className = 'reset-single-btn';
+              resetBtn.setAttribute('data-reset-ing', ingId);
+              resetBtn.title = 'إعادة للقيمة التلقائية';
+              resetBtn.textContent = '↺';
+              wrap.appendChild(resetBtn);
+            }
+          }
+          updateToolbarState();
+        }
+      });
+
+      document.getElementById('calculatorBody').addEventListener('click', function (e) {
+        var target = e.target;
+        var switchBtn = target.closest('[data-switch-recipe]');
+        if (switchBtn) {
+          var nextId = switchBtn.getAttribute('data-switch-recipe');
+          if (nextId !== state.selectedRecipeId) {
+            state.selectedRecipeId = nextId;
+            clearManualOverrides();
+            saveState();
+            renderRecipeList();
+            renderCalculator();
+          }
+          return;
+        }
+        if (target.closest('#calcEmptyAddBtn')) {
+          openRecipeModal(null);
+          return;
+        }
+        if (target.closest('#calcEditBtn')) {
+          var rec = getSelectedRecipe();
+          if (rec) openRecipeModal(rec);
+          return;
+        }
+        if (target.closest('#calcDuplicateBtn')) {
+          if (state.selectedRecipeId) duplicateRecipe(state.selectedRecipeId);
+          return;
+        }
+        if (target.closest('#copyResultsBtn')) {
+          copyResultsToClipboard();
+          return;
+        }
+        if (target.closest('#resetResultsBtn')) {
+          clearManualOverrides();
+          renderResultsOnly();
+          showToast('تمت إعادة ضبط المقادير حسب النسبة الأساسية');
+          return;
+        }
+        if (target.closest('#saveAsNewRatioBtn')) {
+          openSaveAsNewModal();
+          return;
+        }
+        var resetSingleBtn = target.closest('[data-reset-ing]');
+        if (resetSingleBtn) {
+          var rIngId = resetSingleBtn.getAttribute('data-reset-ing');
+          delete state.manualOverrides[rIngId];
+          renderResultsOnly();
+          return;
+        }
+        if (target.closest('#restoreOverridesBtn')) {
+          if (state.clearedOverridesBackup) {
+            state.manualOverrides = Object.assign({}, state.clearedOverridesBackup);
+            state.clearedOverridesBackup = null;
+          }
+          state.showRecalcNotice = false;
+          renderResultsOnly();
+          showToast('تمت استعادة تعديلاتك اليدوية');
+          return;
+        }
+        if (target.closest('#dismissRecalcNoticeBtn')) {
+          state.showRecalcNotice = false;
+          state.clearedOverridesBackup = null;
+          renderResultsOnly();
+          return;
+        }
+        var preset = target.closest('.preset-btn');
+        if (preset) {
+          var val = parseFloat(preset.getAttribute('data-water'));
+          handleWaterChanged(val);
+          var input = document.getElementById('targetWaterInput');
+          if (input) input.value = val;
+          renderResultsOnly();
+          return;
+        }
+        if (target.closest('#waterPlusBtn')) {
+          var cur = parseFloat(state.targetWater) || 0;
+          var next = cur + 50;
+          handleWaterChanged(next);
+          document.getElementById('targetWaterInput').value = next;
+          renderResultsOnly();
+          return;
+        }
+        if (target.closest('#waterMinusBtn')) {
+          var curM = parseFloat(state.targetWater) || 0;
+          var nextM = Math.max(50, curM - 50);
+          handleWaterChanged(nextM);
+          document.getElementById('targetWaterInput').value = nextM;
+          renderResultsOnly();
+        }
+      });
+
+      document.getElementById('newRecipeBtn').addEventListener('click', function () {
+        openRecipeModal(null);
+      });
+
+      document.getElementById('addInSectionBtn').addEventListener('click', function () {
+        openRecipeModal(null);
+      });
+
+      document.getElementById('addIngredientRowBtn').addEventListener('click', function () {
+        addIngredientRow('', '', 'جرام');
+      });
+
+      document.getElementById('ingredientRowsContainer').addEventListener('click', function (e) {
+        if (e.target.classList.contains('remove-row-btn')) {
+          var rows = document.querySelectorAll('#ingredientRowsContainer .ingredient-row');
+          if (rows.length <= 1) {
+            showToast('يجب أن تحتوي الموزونة على مكون واحد على الأقل');
+            return;
+          }
+          e.target.closest('.ingredient-row').remove();
+        }
+      });
+
+      document.getElementById('recipeForm').addEventListener('submit', handleRecipeFormSubmit);
+      document.getElementById('closeRecipeModalBtn').addEventListener('click', closeRecipeModal);
+      document.getElementById('cancelRecipeModalBtn').addEventListener('click', closeRecipeModal);
+
+      document.getElementById('openUnitsBtn').addEventListener('click', openUnitsModal);
+      document.getElementById('closeUnitsModalBtn').addEventListener('click', closeUnitsModal);
+      document.getElementById('doneUnitsModalBtn').addEventListener('click', closeUnitsModal);
+      document.getElementById('addUnitBtn').addEventListener('click', addCustomUnit);
+      document.getElementById('newUnitInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCustomUnit();
+        }
+      });
+
+      document.getElementById('unitsChips').addEventListener('click', function (e) {
+        var unit = e.target.getAttribute('data-remove-unit');
+        if (!unit) return;
+        state.customUnits = state.customUnits.filter(function (u) { return u !== unit; });
+        saveState();
+        renderUnitsChips();
+        showToast('تم حذف الوحدة: ' + unit);
+      });
+
+      document.getElementById('clearSamplesBtn').addEventListener('click', function () {
+        openConfirmModal(
+          'حذف الموزونات التجريبية',
+          'سيتم حذف جميع الموزونات التجريبية مع الاحتفاظ بموزوناتك الخاصة. هل تريد المتابعة؟',
+          function () {
+            state.recipes = state.recipes.filter(function (r) { return !r.isSample; });
+            clearManualOverrides();
+            saveState();
+            renderAll();
+            showToast('تم حذف الموزونات التجريبية');
+          }
+        );
+      });
+
+      document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('cancelConfirmBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('acceptConfirmBtn').addEventListener('click', function () {
+        var cb = state.confirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      // إغلاق النوافذ عند النقر خارجها
+      ['recipeModalBackdrop', 'unitsModalBackdrop', 'confirmModalBackdrop'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function (e) {
+          if (e.target.id === id) {
+            e.target.classList.remove('open');
+          }
+        });
+      });
+
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
